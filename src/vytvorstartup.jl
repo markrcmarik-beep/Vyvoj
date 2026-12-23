@@ -1,39 +1,36 @@
-## Funkce Julia v1.12
-###############################################################
-## Popis funkce:
-# Vytvoří soubor `startup.jl` v uživatelské konfiguraci Julia, 
-# který automaticky načítá balíčky `Revise` a `Vyvoj` při spuštění 
-# Julia. Pokud složka pro konfiguraci neexistuje, funkce ji vytvoří. 
-# Také zkontroluje, zda je balíček `Revise` nainstalován, a pokud 
-# ne, nainstaluje ho.
-# ver: 2026-09-08
-## Funkce: vytvorstartup()
+# ver: 2026-12-23
+## Funkce _nazevFunkce_()
+## Autor: Martin
 #
 ## Cesta uvnitř balíčku:
 # Vyvoj/src/vytvorstartup.jl
-#
-## Vzor:
-## vytvorstartup()
-## Vstupní proměnné:
-#
-## Výstupní proměnné:
-#
 ## Použité balíčky:
-# Pkg
+# Pkg, TOML
 ## Použité uživatelské funkce:
 #
-## Příklad:
-#
+## Použité uživatelské soubory:
+# vytvorstartup.toml
 ###############################################################
 ## Použité proměnné vnitřní:
 #
 using Pkg
 using TOML
-
+"""
+$(read(joinpath(@__DIR__, "..", "docs", "src", "vytvorstartup.md"), String))
+"""
 function vytvorstartup(args...)
     # Cesta k uživatelské konfiguraci Julia
     config_dir = joinpath(homedir(), ".julia", "config")
-if length(args) == 0
+    startup_file = joinpath(config_dir, "startup.jl")
+if length(args) == 0 || (length(args) == 1 && args[1] == "info")
+    if isfile(startup_file)
+        println("Soubor startup.jl existuje v: $startup_file")
+        println("Obsah souboru startup.jl:")
+        println(read(startup_file, String))
+    else
+        println("Soubor startup.jl neexistuje.")
+    end
+elseif args[1] == "vytvor"
     # Pokud složka neexistuje, vytvoří se
     if !isdir(config_dir)
         mkpath(config_dir)
@@ -55,11 +52,41 @@ if length(args) == 0
 
     # Obsah startupu načtený z konfiguračního TOML souboru
     startup_config = TOML.parsefile(joinpath(@__DIR__, "vytvorstartup.toml"))
-    content = startup_config["content"]
+    content = startup_config["content_zakl"]
 
     # Zápis do souboru (přepíše existující)
     open(startup_file, "w") do io
-        write(io, content)
+        write(io, content_zakl)
+    end
+
+    println("Soubor startup.jl byl vytvořen v: $startup_file")
+elseif args[1] == "vytvorslaby"
+    # Pokud složka neexistuje, vytvoří se
+    if !isdir(config_dir)
+        mkpath(config_dir)
+        println("složka vytvořena: $config_dir")
+    end
+
+    # Cesta k souboru startup.jl
+    startup_file = joinpath(config_dir, "startup.jl")
+    # Získání seznamu nainstalovaných balíčků v aktuálním prostředí
+    deps = Pkg.dependencies()
+    # Kontrola, zda je Revise mezi nimi
+    if any(dep.name == "Revise" for dep in values(deps))
+        println("Revise.jl je již nainstalován.")
+    else
+        println("Revise.jl není nainstalován. Instalace...")
+        Pkg.add("Revise")
+        println("Instalace dokončena.")
+    end
+
+    # Obsah startupu načtený z konfiguračního TOML souboru
+    startup_config = TOML.parsefile(joinpath(@__DIR__, "vytvorstartup.toml"))
+    content = startup_config["content_slaby"]
+
+    # Zápis do souboru (přepíše existující)
+    open(startup_file, "w") do io
+        write(io, content_slaby)
     end
 
     println("Soubor startup.jl byl vytvořen v: $startup_file")

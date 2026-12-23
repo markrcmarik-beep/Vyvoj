@@ -1,7 +1,15 @@
 schema_version = "1.0.0"
 
 # Automaticky generovaný startup.jl
-content = """
+content_zakl = """
     using Revise
     using Vyvoj
     """
+
+content_slaby = """
+    export JULIA_NUMPRECOMPILE=1
+    ALIAS JULIA='julia --threads=1 --heap-size-hint=1G'
+    using Revise
+    using Vyvoj
+    """
+    
