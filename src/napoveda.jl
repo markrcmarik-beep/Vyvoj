@@ -1,4 +1,4 @@
-# ver: 2026-11-15
+# ver: 2026-12-23
 ## Funkce: napoveda()
 ## Autor: Martin
 #
@@ -31,6 +31,24 @@ function _napoveda_obsah(nazev::String)
     return isfile(cesta) ? read(cesta, String) : ""
 end
 ###############################################################
+    if isempty(projekt)
+        volba, _ = menutext(
+            "Vyberte typ napovědy:",
+            [
+                "Hlavička funkce Julia",
+                "Dokumentace funkce Markdown",
+                "Soubor balíčku Julia",
+                "Dokumentace balíčku Markdown",
+                "Hlavička souboru data.toml",
+                "Konec",
+            ],
+        )
+        if volba == 0 || volba == 6
+            return nothing
+        end
+        projekt = ("funkce.jl", "funkce.md", "balicek.jl", "balicek.md", "data.toml")[volba]
+    end
+
     sablona = if projekt in ["", "funkce"]
         "funkce_jl"
     elseif projekt in ["funkce.jl", "funkce jl", "funkce_jl", "funkcejl"]

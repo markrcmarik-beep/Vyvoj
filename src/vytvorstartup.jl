@@ -22,7 +22,25 @@ function vytvorstartup(args...)
     # Cesta k uživatelské konfiguraci Julia
     config_dir = joinpath(homedir(), ".julia", "config")
     startup_file = joinpath(config_dir, "startup.jl")
-if length(args) == 0 || (length(args) == 1 && args[1] == "info")
+
+    if isempty(args)
+        volba, _ = Vyvoj.menutext(
+            "Vyberte akci pro startup.jl:",
+            [
+                "Zobrazit informace a obsah",
+                "Vytvořit standardní startup.jl",
+                "Vytvořit startup.jl pro slabší počítač",
+                "Smazat startup.jl",
+                "Konec",
+            ],
+        )
+        if volba == 0 || volba == 5
+            return nothing
+        end
+        args = (("info", "vytvor", "vytvorslaby", "smaz")[volba],)
+    end
+
+if length(args) == 1 && args[1] == "info"
     if isfile(startup_file)
         println("Soubor startup.jl existuje v: $startup_file")
         println("Obsah souboru startup.jl:")
@@ -90,6 +108,10 @@ elseif args[1] == "vytvorslaby"
     end
 
     println("Soubor startup.jl byl vytvořen v: $startup_file")
+    println("Nastavení shellu pro slabší počítač přidejte do ~/.bashrc:")
+    println("export JULIA_NUM_PRECOMPILE_TASKS=1")
+    println("alias julia='command julia --threads=1 --heap-size-hint=1G'")
+    println("Poté načtěte změny příkazem: source ~/.bashrc")
 elseif length(args) == 1 && args[1] == "smaz"
     # Smazání souboru startup.jl, pokud existuje
     startup_file = joinpath(config_dir, "startup.jl")
@@ -100,7 +122,7 @@ elseif length(args) == 1 && args[1] == "smaz"
         println("Soubor startup.jl neexistuje.")
     end
 else
-    println("Neplatné argumenty. Použijte buď bez argumentů pro vytvoření, nebo 'smaz' pro smazání.")
+    println("Neplatné argumenty. Použijte 'info', 'vytvor', 'vytvorslaby', 'smaz'.")
 end
 
 end

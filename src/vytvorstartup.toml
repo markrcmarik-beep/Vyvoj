@@ -7,8 +7,6 @@ content_zakl = """
     """
 
 content_slaby = """
-    export JULIA_NUMPRECOMPILE=1
-    ALIAS JULIA='julia --threads=1 --heap-size-hint=1G'
     using Revise
     using Vyvoj
     """
