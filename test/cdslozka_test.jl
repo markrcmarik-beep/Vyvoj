@@ -19,12 +19,12 @@ using Vyvoj
 
 	try
 		redirect_stdout(devnull) do
-			cdslozka()
+			Vyvoj.cdslozka()
 		end
 		@test pwd() == normpath(koren_balicku)
 
 		redirect_stdout(devnull) do
-			cdslozka("StrojniSoucasti")
+			Vyvoj.cdslozka("StrojniSoucasti")
 		end
 		@test pwd() == normpath(slozka_projektu)
 	finally

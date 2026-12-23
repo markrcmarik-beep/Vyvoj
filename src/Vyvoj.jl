@@ -2,7 +2,7 @@
 ###############################################################
 ## Popis balíčku:
 #
-# ver: 2026-11-04
+# ver: 2026-12-23
 ## Cesta uvnitř balíčku:
 # Vyvoj/src/Vyvoj.jl
 #
@@ -21,7 +21,8 @@ include("cdslozka.jl")
 include("vytvorstartup.jl")
 include("zavislostnauzivbalicek.jl")
 include("vytvorskriptbalicku.jl")
+include("menutext.jl")
 
-export napoveda, cdslozka, vytvorskriptbalicku
+#export napoveda, cdslozka, vytvorskriptbalicku
 
 end # module Vyvoj
