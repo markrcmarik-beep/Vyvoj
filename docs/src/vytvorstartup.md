@@ -12,6 +12,7 @@ vytvorstartup(argumenty)
 - argumenty - volitelný seznam argumentů, které určují chování funkce:
     - "info" - zobrazí informace o existenci souboru `startup.jl` a jeho obsah.
     - "vytvor" - vytvoří soubor `startup.jl` v uživatelské konfiguraci Julia.
+    - "vytvorslaby" - vytvoří soubor `startup.jl` s obsahem pro slabší počítače (s nižším výkonem).
     - "smaz" - smaže soubor `startup.jl`, pokud existuje.
 ## Výstupní proměnné:
 - string - textový výpis postupu.
