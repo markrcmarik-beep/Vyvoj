@@ -12,7 +12,7 @@ using Vyvoj
 @testset "Test funkce napoveda()" begin
     vystup = Pipe()
     redirect_stdout(vystup) do
-        napoveda()
+        Vyvoj.napoveda()
     end
     close(vystup.in)
     a01 = read(vystup, String)
@@ -21,7 +21,7 @@ using Vyvoj
 
     vystup = Pipe()
     redirect_stdout(vystup) do
-        napoveda("funkcejl")
+        Vyvoj.napoveda("funkcejl")
     end
     close(vystup.in)
     a02 = read(vystup, String)
@@ -32,7 +32,7 @@ using Vyvoj
 
     vystup = Pipe()
     redirect_stdout(vystup) do
-        napoveda("funkcemd")
+        Vyvoj.napoveda("funkcemd")
     end
     close(vystup.in)
     a03 = read(vystup, String)

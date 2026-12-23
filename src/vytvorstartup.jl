@@ -56,7 +56,7 @@ elseif args[1] == "vytvor"
 
     # Zápis do souboru (přepíše existující)
     open(startup_file, "w") do io
-        write(io, content_zakl)
+        write(io, content)
     end
 
     println("Soubor startup.jl byl vytvořen v: $startup_file")
@@ -86,7 +86,7 @@ elseif args[1] == "vytvorslaby"
 
     # Zápis do souboru (přepíše existující)
     open(startup_file, "w") do io
-        write(io, content_slaby)
+        write(io, content)
     end
 
     println("Soubor startup.jl byl vytvořen v: $startup_file")
