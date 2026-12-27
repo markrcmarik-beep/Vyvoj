@@ -1,5 +1,8 @@
 schema_version = "1.0.0"
 
+# balíčky nutné instalovat
+balickyinstall = ["Revise", "LanguageServer"]
+
 # Automaticky generovaný startup.jl
 content_zakl = """
     using Revise
@@ -7,6 +10,7 @@ content_zakl = """
     """
 
 content_slaby = """
+    ENV["JULIA_NUM_PRECOMPILE_TASKS"] = "1"
     using Revise
     using Vyvoj
     """

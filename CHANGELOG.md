@@ -8,6 +8,9 @@ Tento soubor obsahuje seznam verzí balíčku `Vyvoj`, které byly v repozitář
 - Funkce `instalovat()` pro instalaci balíčku z GitHubu (zatím bez dalšího využití).
 
 ### Upraveno
+- Strartup pro slabé PC
+
+### Upraveno
 - opraveny chyby v souboru `vytvorstartup.jl`.
 
 ## [0.1.12] - 2026-12-23

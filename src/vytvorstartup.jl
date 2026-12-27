@@ -1,5 +1,5 @@
-# ver: 2026-12-23
-## Funkce _nazevFunkce_()
+# ver: 2026-12-26
+## Funkce vytvorstartup()
 ## Autor: Martin
 #
 ## Cesta uvnitř balíčku:
@@ -19,6 +19,26 @@ using TOML
 $(read(joinpath(@__DIR__, "..", "docs", "src", "vytvorstartup.md"), String))
 """
 function vytvorstartup(args...)
+    # Načtení konfigurace z TOML souboru
+    startup_config = TOML.parsefile(joinpath(@__DIR__, "vytvorstartup.toml"))
+    balickyinstall = startup_config["balickyinstall"]
+    function instalace(vstup)
+        # Získání seznamu přímo nainstalovaných balíčků v aktuálním prostředí
+        deps = Pkg.dependencies()
+        nainstalovane = Set(dep.name for dep in values(deps) if dep.is_direct_dep)
+        balicky = vstup isa AbstractString ? (vstup,) : vstup
+
+        for balicek in balicky
+            if balicek in nainstalovane
+                println("$(balicek).jl je již nainstalován.")
+            else
+                println("$(balicek).jl není nainstalován. Instalace...")
+                Pkg.add(balicek)
+                push!(nainstalovane, balicek)
+                println("Instalace dokončena.")
+            end
+        end
+    end
     # Cesta k uživatelské konfiguraci Julia
     config_dir = joinpath(homedir(), ".julia", "config")
     startup_file = joinpath(config_dir, "startup.jl")
@@ -57,19 +77,10 @@ elseif args[1] == "vytvor"
 
     # Cesta k souboru startup.jl
     startup_file = joinpath(config_dir, "startup.jl")
-    # Získání seznamu nainstalovaných balíčků v aktuálním prostředí
-    deps = Pkg.dependencies()
-    # Kontrola, zda je Revise mezi nimi
-    if any(dep.name == "Revise" for dep in values(deps))
-        println("Revise.jl je již nainstalován.")
-    else
-        println("Revise.jl není nainstalován. Instalace...")
-        Pkg.add("Revise")
-        println("Instalace dokončena.")
-    end
+    # Kontrola a instalace požadovaných balíčků
+    instalace(balickyinstall)
 
-    # Obsah startupu načtený z konfiguračního TOML souboru
-    startup_config = TOML.parsefile(joinpath(@__DIR__, "vytvorstartup.toml"))
+    # Obsah startupu z konfiguračního TOML souboru
     content = startup_config["content_zakl"]
 
     # Zápis do souboru (přepíše existující)
@@ -87,19 +98,10 @@ elseif args[1] == "vytvorslaby"
 
     # Cesta k souboru startup.jl
     startup_file = joinpath(config_dir, "startup.jl")
-    # Získání seznamu nainstalovaných balíčků v aktuálním prostředí
-    deps = Pkg.dependencies()
-    # Kontrola, zda je Revise mezi nimi
-    if any(dep.name == "Revise" for dep in values(deps))
-        println("Revise.jl je již nainstalován.")
-    else
-        println("Revise.jl není nainstalován. Instalace...")
-        Pkg.add("Revise")
-        println("Instalace dokončena.")
-    end
+    # Kontrola a instalace požadovaných balíčků
+    instalace(balickyinstall)
 
-    # Obsah startupu načtený z konfiguračního TOML souboru
-    startup_config = TOML.parsefile(joinpath(@__DIR__, "vytvorstartup.toml"))
+    # Obsah startupu z konfiguračního TOML souboru
     content = startup_config["content_slaby"]
 
     # Zápis do souboru (přepíše existující)
@@ -108,6 +110,7 @@ elseif args[1] == "vytvorslaby"
     end
 
     println("Soubor startup.jl byl vytvořen v: $startup_file")
+    println("pro kontrolu zadej `ENV[\"JULIA_NUM_PRECOMPILE_TASKS\"]` výsledek: 1")
     println("Nastavení shellu pro slabší počítač přidejte do ~/.bashrc:")
     println("export JULIA_NUM_PRECOMPILE_TASKS=1")
     println("alias julia='command julia --threads=1 --heap-size-hint=1G'")

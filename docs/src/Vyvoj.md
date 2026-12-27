@@ -31,6 +31,7 @@ Balíček aktuálně exportuje několik hlavních funkcí:
 - `vytvorstartup` - 
 - `instalovat` - instaluje vybraný vlastní balíček z GitHubu
 - `zavislostnauzivbalicek` - 
+- `run()` - otevře hlavní textové menu balíčku `Vyvoj` pro spuštění jednotlivých funkcí
 
 napoveda("balíček") - vypíše vzorovou hlavičku pro nový balíček
 

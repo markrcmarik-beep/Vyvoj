@@ -6,6 +6,7 @@ using Test
     include("napoveda_test.jl")
     include("vytvorstartup_test.jl")
     include("instalovat_test.jl")
+    include("run_test.jl")
 
     nothing
     

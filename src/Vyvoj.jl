@@ -23,6 +23,7 @@ include("instalovat.jl")
 include("zavislostnauzivbalicek.jl")
 include("vytvorskriptbalicku.jl")
 include("menutext.jl")
+include("run.jl")
 
 #export napoveda, cdslozka, vytvorskriptbalicku
 
