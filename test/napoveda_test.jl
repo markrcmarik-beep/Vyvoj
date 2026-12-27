@@ -1,4 +1,4 @@
-# ver: 2026-09-09
+# ver: 2026-12-23
 # ============================================================
 # Skript: napoveda_test.jl
 # Popis: Spustí funkci napoveda() definovanou v napoveda.jl
@@ -10,14 +10,22 @@ using Vyvoj
 
 # Zavoláme funkci napoveda() a vypíšeme výstup
 @testset "Test funkce napoveda()" begin
+    vstup = Pipe()
+    Base.link_pipe!(vstup)
+    write(vstup.in, "1\n")
+    close(vstup.in)
+
     vystup = Pipe()
-    redirect_stdout(vystup) do
-        Vyvoj.napoveda()
+    redirect_stdin(vstup) do
+        redirect_stdout(vystup) do
+            Vyvoj.napoveda()
+        end
     end
     close(vystup.in)
     a01 = read(vystup, String)
     @test a01 isa String
-    @test !isempty(a01)
+    @test occursin("Vyberte typ napovědy", a01)
+    @test occursin("Autor: Martin", a01)
 
     vystup = Pipe()
     redirect_stdout(vystup) do

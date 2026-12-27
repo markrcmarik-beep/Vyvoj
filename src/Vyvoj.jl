@@ -19,9 +19,11 @@ module Vyvoj
 include("napoveda.jl")
 include("cdslozka.jl")
 include("vytvorstartup.jl")
+include("instalovat.jl")
 include("zavislostnauzivbalicek.jl")
 include("vytvorskriptbalicku.jl")
 include("menutext.jl")
+include("run.jl")
 
 #export napoveda, cdslozka, vytvorskriptbalicku
 
