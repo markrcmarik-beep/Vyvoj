@@ -1,4 +1,4 @@
-# ver: 2026-12-26
+# ver: 2026-12-29
 ## Funkce vytvorstartup()
 ## Autor: Martin
 #
@@ -21,14 +21,15 @@ $(read(joinpath(@__DIR__, "..", "docs", "src", "vytvorstartup.md"), String))
 function vytvorstartup(args...)
     # Načtení konfigurace z TOML souboru
     startup_config = TOML.parsefile(joinpath(@__DIR__, "vytvorstartup.toml"))
-    balickyinstall = startup_config["balickyinstall"]
     function instalace(vstup)
+        balicky = vstup isa AbstractString ? (isempty(vstup) ? () : (vstup,)) : vstup
+        isempty(balicky) && return nothing
         # Získání seznamu přímo nainstalovaných balíčků v aktuálním prostředí
         deps = Pkg.dependencies()
         nainstalovane = Set(dep.name for dep in values(deps) if dep.is_direct_dep)
-        balicky = vstup isa AbstractString ? (vstup,) : vstup
 
         for balicek in balicky
+            isempty(balicek) && continue
             if balicek in nainstalovane
                 println("$(balicek).jl je již nainstalován.")
             else
@@ -50,14 +51,21 @@ function vytvorstartup(args...)
                 "Zobrazit informace a obsah",
                 "Vytvořit standardní startup.jl",
                 "Vytvořit startup.jl pro slabší počítač",
+                "Vytvořit startup.jl pro velmi slabý počítač",
                 "Smazat startup.jl",
                 "Konec",
             ],
         )
-        if volba == 0 || volba == 5
+        if volba == 0 || volba == 6
             return nothing
         end
-        args = (("info", "vytvor", "vytvorslaby", "smaz")[volba],)
+        args = (("info", "vytvor", "vytvorslaby", "vytvorslaby1G", "smaz")[volba],)
+    end
+
+    balickyinstall = if !isempty(args) && args[1] == "vytvorslaby1G"
+        String[]
+    else
+        startup_config["balickyinstall"]
     end
 
 if length(args) == 1 && args[1] == "info"
@@ -68,7 +76,7 @@ if length(args) == 1 && args[1] == "info"
     else
         println("Soubor startup.jl neexistuje.")
     end
-elseif args[1] == "vytvor"
+elseif length(args) == 1 && args[1] == "vytvor"
     # Pokud složka neexistuje, vytvoří se
     if !isdir(config_dir)
         mkpath(config_dir)
@@ -89,7 +97,7 @@ elseif args[1] == "vytvor"
     end
 
     println("Soubor startup.jl byl vytvořen v: $startup_file")
-elseif args[1] == "vytvorslaby"
+elseif length(args) == 1 && args[1] == "vytvorslaby"
     # Pokud složka neexistuje, vytvoří se
     if !isdir(config_dir)
         mkpath(config_dir)
@@ -115,6 +123,32 @@ elseif args[1] == "vytvorslaby"
     println("export JULIA_NUM_PRECOMPILE_TASKS=1")
     println("alias julia='command julia --threads=1 --heap-size-hint=1G'")
     println("Poté načtěte změny příkazem: source ~/.bashrc")
+elseif length(args) == 1 && args[1] == "vytvorslaby1G"
+    # Pokud složka neexistuje, vytvoří se
+    if !isdir(config_dir)
+        mkpath(config_dir)
+        println("složka vytvořena: $config_dir")
+    end
+
+    # Cesta k souboru startup.jl
+    startup_file = joinpath(config_dir, "startup.jl")
+    # Kontrola a instalace požadovaných balíčků
+    instalace(balickyinstall)
+
+    # Obsah startupu z konfiguračního TOML souboru
+    content = startup_config["content_slaby_1GB"]
+
+    # Zápis do souboru (přepíše existující)
+    open(startup_file, "w") do io
+        write(io, content)
+    end
+
+    println("Soubor startup.jl byl vytvořen v: $startup_file")
+    println("pro kontrolu zadej `ENV[\"JULIA_NUM_PRECOMPILE_TASKS\"]` výsledek: 1")
+    println("Nastavení shellu pro slabší počítač přidejte do ~/.bashrc:")
+    println("export JULIA_NUM_PRECOMPILE_TASKS=1")
+    println("alias julia='command julia --threads=1 --heap-size-hint=1G'")
+    println("Poté načtěte změny příkazem: source ~/.bashrc")
 elseif length(args) == 1 && args[1] == "smaz"
     # Smazání souboru startup.jl, pokud existuje
     startup_file = joinpath(config_dir, "startup.jl")
@@ -125,7 +159,7 @@ elseif length(args) == 1 && args[1] == "smaz"
         println("Soubor startup.jl neexistuje.")
     end
 else
-    println("Neplatné argumenty. Použijte 'info', 'vytvor', 'vytvorslaby', 'smaz'.")
+    println("Neplatné argumenty. Použijte 'info', 'vytvor', 'vytvorslaby', 'vytvorslaby1G', 'smaz'.")
 end
 
 end
