@@ -10,7 +10,19 @@ content_zakl = """
     """
 
 content_slaby = """
+    # Omezení paralelní kompilace balíčků
     ENV["JULIA_NUM_PRECOMPILE_TASKS"] = "1"
+
+    # Omezení celkového počtu vláken při předkompilaci
+    ENV["JULIA_PRECOMPILE_THREADS"] = "1"
+
+    # Omezení vláken pro tvorbu obrazů (pkgimages)
+    ENV["JULIA_IMAGE_THREADS"] = "1"
+
+    # Zabránění automatické předkompilaci balíčků při startu
+    #ENV["JULIA_PKG_PRECOMPILE_AUTO"] = "0"
+
+    # Revise pouze pro běžný vývoj
     using Revise
     using Vyvoj
     """
