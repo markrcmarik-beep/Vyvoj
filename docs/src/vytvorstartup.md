@@ -15,6 +15,7 @@ vytvorstartup(argument)
     - "info" - zobrazí informace o existenci souboru `startup.jl` a jeho obsah.
     - "vytvor" - vytvoří soubor `startup.jl` v uživatelské konfiguraci Julia.
     - "vytvorslaby" - vytvoří platný soubor `startup.jl` a vypíše doporučené nastavení shellu pro slabší počítače. Příkazy shellu se do `startup.jl` nevkládají; v Linuxu je lze přidat do `~/.bashrc`.
+    - "vytvorslaby1G" - vytvoří soubor `startup.jl` pro velmi slabý počítač (bez instalace `Revise`/`LanguageServer`, použije `content_slaby_1GB`) a vypíše doporučené nastavení shellu.
     - "smaz" - smaže soubor `startup.jl`, pokud existuje.
 Pro omezení počtu vláken a nápovědy velikosti haldy je potřeba spouštět Julii s příslušnými volbami nebo je nastavit v shellu. `JULIA_NUM_PRECOMPILE_TASKS` se nastavuje před spuštěním Julie.
 ## Výstupní proměnné:
